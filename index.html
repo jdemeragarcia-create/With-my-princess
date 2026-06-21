@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi princesa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffeef2;
+            color: #d63384;
+            display: block;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: 10vh auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+        }
+        h1 {
+            font-size: 20pt;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        p {
+            font-size: 12pt;
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        .gif-container {
+            margin: 20px 0;
+        }
+        .gif-container img {
+            max-width: 180px;
+            border-radius: 10px;
+        }
+        .buttons {
+            margin-top: 30px;
+            height: 60px;
+            position: relative;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-size: 13pt;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-si {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        .btn-si:hover {
+            transform: scale(1.1);
+        }
+        .btn-no {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+        /* Ocultar las pantallas por defecto */
+        .pantalla {
+            display: none;
+        }
+        /* Mostrar solo la primera al inicio */
+        #pantalla1 {
+            display: block;
+        }
+        .corazon {
+            font-size: 45pt;
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container pantalla" id="pantalla1">
+        <div class="corazon">✨❤️</div>
+        <h1>Te prometo que si estás conmigo no habrán muchos días de aburrimiento...</h1>
+        <p>Porque siempre intentaré entretenerte con algo, aunque siempre me respondas sin ganas. 🥺</p>
+        <p style="font-weight: bold; color: #d63384; margin-top: 15px;">Por favor, quédate conmigo, no creo que te arrepientas, ¿sí?</p>
+        
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMms3Znd6YmRibTNvYXg4bW95M3I4ZndnbXN5Y3V5YnY1NWhoZXF0dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c7shK269D79Am9gH9V/giphy.gif" alt="Triste">
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-si" onclick="irAPantalla('pantallaExito')">SÍ</button>
+            <button class="btn btn-no" onclick="irAPantalla('pantalla2')">NO</button>
+        </div>
+    </div>
+
+    <div class="container pantalla" id="pantalla2">
+        <div class="corazon">🤨</div>
+        <h1>No pues ya, que es en serio...</h1>
+        <p>No seas mala, ¿siií? Déjame demostrarte que vale la pena. No me digas que no otra vez. 🥺</p>
+        
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5emN6emw4M3IydmNpczB0ZGdmbnU2b3Z0dzQwaWh0ZnN6NDJpZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/ICOgUNjpvO0PC/giphy.gif" alt="Gatito mirando">
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-si" onclick="irAPantalla('pantallaExito')">SÍ</button>
+            <button class="btn btn-no" onclick="irAPantalla('pantalla3')">NO</button>
+        </div>
+    </div>
+
+    <div class="container pantalla" id="pantalla3">
+        <div class="corazon">👑💖</div>
+        <h1>¡Princesa, usted no se libra!</h1>
+        <p>Ya en serio, diga que sííí, que no la voy a dejar ir tan fácil. ¡Dale al SÍ! 😉</p>
+        
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnFwM3ZtdmpxbW13YWVxczk5bW9mcmttdmNpNHcwbjNneTl6bndrZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Gatito tierno">
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-si" onclick="irAPantalla('pantallaExito')">SÍ</button>
+            <button class="btn btn-no" id="btnNoLoco" onmouseover="moverBotonLoco()" onclick="moverBotonLoco()">NO</button>
+        </div>
+    </div>
+
+    <div class="container pantalla" id="pantallaExito">
+        <div class="corazon">🎉🥰</div>
+        <h1>¡Yeeee! 😍</h1>
+        <p>Se lo juro mi princesa que intentaré hacer de todo por sacarte una sonrisa siempre y hacerte feliz. ¡Gracias por quedarte! 👩‍❤️‍👨</p>
+        
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1ZHp4bXNkcXN5cWxqczE0bTFxdXFlNXZ4dzBmdnN4Ynd6OHl6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/G6N0pIbgS0gS6Q87E9/giphy.gif" alt="Abrazo feliz">
+        </div>
+    </div>
+
+    <script>
+        // Función general para cambiar de pantalla
+        function irAPantalla(idPantalla) {
+            // Ocultamos todas las pantallas primero
+            const pantallas = document.querySelectorAll('.pantalla');
+            pantallas.forEach(p => p.style.display = 'none');
+            
+            // Mostramos la pantalla elegida
+            document.getElementById(idPantalla).style.display = 'block';
+        }
+
+        // Función especial para la pantalla 3, donde el NO ya no se deja presionar
+        function moverBotonLoco() {
+            const btnNo = document.getElementById('btnNoLoco');
+            
+            // Genera coordenadas aleatorias por toda la ventana de la pantalla
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
